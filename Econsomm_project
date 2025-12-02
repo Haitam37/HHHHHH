@@ -1,0 +1,83 @@
+architecture:
+  frontend:
+    framework: "Next.js (React SSR pour rapidité et SEO)"
+    rendering: "Server Side Rendering + Static Generation"
+    styling: "TailwindCSS"
+    assets: "CDN Akamai / Cloudfront"
+  backend:
+    core: "Node.js + Express"
+    cache: "Redis"
+    cms: "Adobe Experience Manager / alternative Headless CMS"
+    api_gateway: "GraphQL (centralisé) + REST pour microservices critiques"
+  infrastructure:
+    orchestration: "Kubernetes"
+    containers: "Docker"
+    scaling: "Autoscaling HPA"
+    monitoring: "Datadog / New Relic"
+    hosting: "AWS"
+
+modules:
+  homepage:
+    purpose: "Page vitrine + navigation vers catalogue + mise en avant promotions"
+    features:
+      - banners dynamic via CMS
+      - connexion API catalogue pour lister modèles disponibles
+      - SEO optimisé (title, H1, schema JSON-LD Automobile)
+      - tracking analytics (GTM + events GA4)
+    api:
+      - GET /vehicles (liste modèles, motors, prix)
+      - GET /offers (promotions nationales + concessions)
+
+  vehicle_page:
+    purpose: "Afficher toutes les informations d’un modèle"
+    features:
+      - moteur 360° WebGL
+      - comparaison modeles
+      - affichage prix dynamique
+      - disponibilités en concessions
+    api:
+      - GET /vehicle/{model_id}
+      - GET /pricing?model={id}&version={x}
+      - GET /stock?zipcode=XXXXX
+
+configurator:
+  type: "Single Page Application indépendante"
+  framework: "React + WebGL"
+  features:
+    - choix couleur / motorisation / options en temps réel
+    - recalcul prix + visuel 3D dynamique
+    - sauvegarde configuration
+    - export PDF
+  api:
+    - GET /config/models
+    - GET /config/options?model={id}
+    - PUT /config/save
+    - GET /config/summary
+    - GET /config/calc-price
+
+crm:
+  purpose: "Gestion leads, essais, devis"
+  integrations:
+    - Salesforce CRM
+    - Sendgrid / Mailjet
+  api:
+    - POST /crm/lead
+    - POST /crm/test-drive
+    - POST /crm/email-confirmation
+
+security:
+  auth: "OAuth2 + JWT"
+  rgpd: "CMP IAB V2 + tracking server-side"
+  encryption: "AES-256 + hashing SHA256"
+  protection: "reCAPTCHA + WAF Cloudflare"
+
+analytics:
+  tools:
+    - GA4
+    - GTM DataLayer
+    - Hotjar / Contentsquare
+  events:
+    - page_view
+    - model_view
+    - config_step
+    - lead_submitted
